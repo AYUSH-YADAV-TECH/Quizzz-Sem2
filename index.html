@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+
+  <div class="app">
+
+    <!-- ===== SCREEN 1: Start / Selection Screen ===== -->
+    <section id="start-screen" class="screen active">
+      <h1 class="app-title">Code Quiz</h1>
+      <p class="subtitle">Test your CS fundamentals</p>
+
+      <blockquote id="quote-box" class="quote-box">
+        <p id="quote-text" class="quote-text">Loading quote...</p>
+      </blockquote>
+
+      <div class="select-group">
+        <label for="category-select">Category</label>
+        <select id="category-select">
+          <option value="javascript">JavaScript</option>
+          <option value="dsa">DSA</option>
+          <option value="dbms">DBMS</option>
+          <option value="oops">OOPs</option>
+        </select>
+      </div>
+
+      <div class="select-group">
+        <label for="difficulty-select">Difficulty</label>
+        <select id="difficulty-select">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+
+      <button id="start-btn" class="btn-primary">Start Quiz</button>
+      <p class="enter-hint">Press Enter to start</p>
+    </section>
+
+    <!-- ===== SCREEN 2: Quiz Screen ===== -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <span id="progress-text" class="progress-text">Question 1 of 10</span>
+        <span id="timer-text" class="timer-text">Time: 00:00</span>
+      </div>
+
+      <div class="progress-bar-track">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+
+      <h2 id="question-text" class="question-text"></h2>
+
+      <div id="options-container" class="options-container">
+        <!-- option buttons injected by JS -->
+      </div>
+
+      <div class="quiz-footer">
+        <span id="score-text" class="score-text">Score: 0</span>
+        <button id="next-btn" class="btn-primary" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 3: Result Screen ===== -->
+    <section id="result-screen" class="screen">
+      <h1 class="app-title">Quiz Complete</h1>
+
+      <div class="result-score">
+        <span id="result-score-number">0</span>
+        <span class="result-score-total">/ 10</span>
+      </div>
+
+      <p id="result-percentage" class="result-percentage">0%</p>
+      <p id="result-time" class="result-time">Time taken: 00:00</p>
+      <p id="result-message" class="result-message"></p>
+
+      <button id="restart-btn" class="btn-primary">Try Again</button>
+    </section>
+
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="quotes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
